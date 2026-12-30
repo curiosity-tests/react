@@ -57,7 +57,7 @@ jobs:
   # restore the cache. Prevents race conditions where multiple workflows try to write to the cache.
   runtime_node_modules_cache:
     name: Cache Runtime node_modules
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -163,7 +163,7 @@ jobs:
         echo "instrumentation check passed"
   runtime_compiler_node_modules_cache:
     name: Cache Runtime, Compiler node_modules
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -274,7 +274,7 @@ jobs:
         echo "instrumentation check passed"
   resolve_build_weights:
     name: Resolve build shard weights
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       available: ${{ steps.available.outputs.available }}
     steps:
@@ -385,7 +385,7 @@ jobs:
         echo "instrumentation check passed"
   discover_flow_inline_configs:
     name: Discover flow inline configs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.set-matrix.outputs.result }}
     steps:
@@ -484,7 +484,7 @@ jobs:
   flow:
     name: Flow check ${{ matrix.flow_inline_config_shortname }}
     needs: [discover_flow_inline_configs, runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -596,7 +596,7 @@ jobs:
   check_generated_fizz_runtime:
     name: Confirm generated inline Fizz runtime is up to date
     needs: [runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -706,7 +706,7 @@ jobs:
   flags:
     name: Check flags
     needs: [runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -813,7 +813,7 @@ jobs:
   test:
     name: yarn test ${{ matrix.params }} (Shard ${{ matrix.shard }})
     needs: [runtime_compiler_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -953,7 +953,7 @@ jobs:
   test-linter:
     name: Test eslint-plugin-react-hooks
     needs: [runtime_compiler_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1063,7 +1063,7 @@ jobs:
   build_and_lint:
     name: yarn build and lint
     needs: [runtime_compiler_node_modules_cache, resolve_build_weights]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -1228,7 +1228,7 @@ jobs:
         - 8/10
         - 9/10
         - 10/10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1362,7 +1362,7 @@ jobs:
         - 3/5
         - 4/5
         - 5/5
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1487,7 +1487,7 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1659,7 +1659,7 @@ jobs:
   check_error_codes:
     name: Search build artifacts for unminified errors
     needs: [build_and_lint, runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1781,7 +1781,7 @@ jobs:
   check_release_dependencies:
     name: Check release dependencies
     needs: [build_and_lint, runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -1900,7 +1900,7 @@ jobs:
   RELEASE_CHANNEL_stable_yarn_test_dom_fixtures:
     name: Check fixtures DOM (stable)
     needs: build_and_lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -2025,7 +2025,7 @@ jobs:
   run_fixtures_flight_tests:
     name: Run fixtures Flight tests
     needs: build_and_lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -2179,7 +2179,7 @@ jobs:
   build_devtools_and_process_artifacts:
     name: Build DevTools and process artifacts
     needs: [build_and_lint, runtime_node_modules_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -2316,7 +2316,7 @@ jobs:
   merge_devtools_artifacts:
     name: Merge DevTools artifacts
     needs: build_devtools_and_process_artifacts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -2411,7 +2411,7 @@ jobs:
   runtime_playwright_chromium_cache:
     name: Cache Runtime Playwright Chromium
     needs: runtime_node_modules_cache
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       playwright_version: ${{ steps.playwright_version.outputs.playwright_version }}
     steps:
@@ -2529,7 +2529,7 @@ jobs:
   run_devtools_e2e_tests:
     name: Run React DevTools browser extension e2e tests
     needs: [build_and_lint, runtime_playwright_chromium_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -2660,7 +2660,7 @@ jobs:
   run_react_devtools_cdt_mcp_e2e_tests:
     name: Run react-devtools-cdt-mcp e2e tests
     needs: [build_and_lint, runtime_playwright_chromium_cache]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
@@ -2806,7 +2806,7 @@ jobs:
       # Used to resolve the merge-base commit through the compare API
       contents: read
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout code
       uses: crashappsec/action-checkout@e9ff46a65f6403d9d88b87d248c3dfa41550ec75
